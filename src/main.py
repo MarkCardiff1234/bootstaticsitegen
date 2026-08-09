@@ -1,9 +1,41 @@
-from textnode import TextNode, TextType
+import os
+import shutil
+
+from generate_page import generate_page
 
 
-def main() -> None:
-    node = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(node)
+def copy_files_recursive(source, destination):
+    os.makedirs(destination, exist_ok=True)
+
+    for item in os.listdir(source):
+        source_path = os.path.join(source, item)
+        destination_path = os.path.join(destination, item)
+
+        if os.path.isfile(source_path):
+            print(f"Copying: {source_path} -> {destination_path}")
+            shutil.copy(source_path, destination_path)
+        else:
+            copy_files_recursive(source_path, destination_path)
 
 
-main()
+def copy_directory(source, destination):
+    if os.path.exists(destination):
+        shutil.rmtree(destination)
+
+    os.makedirs(destination)
+
+    copy_files_recursive(source, destination)
+
+
+def main():
+    copy_directory("static", "public")
+
+    generate_page(
+        "content/index.md",
+        "template.html",
+        "public/index.html",
+    )
+
+
+if __name__ == "__main__":
+    main()

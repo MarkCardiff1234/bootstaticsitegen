@@ -12,15 +12,15 @@ class BlockType(Enum):
 
 def markdown_to_blocks(markdown: str) -> list[str]:
     blocks = markdown.split("\n\n")
-    result = []
+    new_blocks = []
 
     for block in blocks:
-        stripped_block = block.strip()
+        block = block.strip()
 
-        if stripped_block != "":
-            result.append(stripped_block)
+        if block != "":
+            new_blocks.append(block)
 
-    return result
+    return new_blocks
 
 
 def block_to_block_type(block: str) -> BlockType:
