@@ -17,6 +17,7 @@ def generate_page(
     from_path: str,
     template_path: str,
     dest_path: str,
+    basepath: str,
 ) -> None:
     print(
         f"Generating page from {from_path} "
@@ -37,6 +38,9 @@ def generate_page(
     full_html = template.replace("{{ Title }}", title)
     full_html = full_html.replace("{{ Content }}", html_content)
 
+    full_html = full_html.replace('href="/', f'href="{basepath}')
+    full_html = full_html.replace('src="/', f'src="{basepath}')
+
     destination_directory = os.path.dirname(dest_path)
 
     if destination_directory:
@@ -45,10 +49,12 @@ def generate_page(
     with open(dest_path, "w") as output_file:
         output_file.write(full_html)
 
+
 def generate_pages_recursive(
     content_dir: str,
     template_path: str,
     destination_dir: str,
+    basepath: str,
 ) -> None:
     for item in os.listdir(content_dir):
         source_path = os.path.join(content_dir, item)
@@ -59,6 +65,7 @@ def generate_pages_recursive(
                 source_path,
                 template_path,
                 destination_path,
+                basepath,
             )
 
         elif item.endswith(".md"):
@@ -68,4 +75,5 @@ def generate_pages_recursive(
                 source_path,
                 template_path,
                 destination_path,
+                basepath,
             )
